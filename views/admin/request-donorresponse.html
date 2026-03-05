@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink | Donor Responses</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+color:white;
+min-height:100vh;
+padding:20px;
+}
+.sidebar img{
+width:160px;
+background:white;
+padding:6px;
+border-radius:12px;
+margin-bottom:30px;
+}
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+margin:12px 0;
+}
+
+.card{
+border:none;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.metric{
+font-size:28px;
+font-weight:bold;
+}
+
+.chart-box{
+height:250px;
+background:#eee;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+<!-- Sidebar -->
+
+<div class="col-md-2 sidebar">
+<img src="logo.png" alt="LifeLink Logo">
+
+<a href="active-requests.html">Active Requests</a>
+<a href="request-donorresponse.html"><b>Donor Responses</b></a>
+<a href="request-analytics.html">Analytics</a>
+<a href="request-compliance.html">Compliance</a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="col-md-10 p-4">
+
+<h2 class="mb-4">Donor Responses Dashboard</h2>
+
+<!-- Metrics -->
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-success" id="acceptedDonors">0</div>
+<p>Accepted Donors</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-danger" id="rejectedDonors">0</div>
+<p>Rejected Donors</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric" id="pendingDonors">0</div>
+<p>Pending Responses</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-primary">AI Active</div>
+<p>Matching Engine</p>
+</div>
+</div>
+
+</div>
+
+<!-- Donor Analytics -->
+
+<div class="card p-4 mt-4">
+
+<h5>Donor Response Trends</h5>
+
+<div class="chart-box">
+
+Daily / Weekly / Monthly Donor Response Charts
+
+</div>
+
+</div>
+
+<!-- Donor Distribution -->
+
+<div class="card p-4 mt-4">
+
+<h5>Donor Network Analytics</h5>
+
+<div class="row text-center">
+
+<div class="col-md-3">
+<h4>A+</h4>
+<p>Active Donors</p>
+</div>
+
+<div class="col-md-3">
+<h4>O-</h4>
+<p>Rare Donors</p>
+</div>
+
+<div class="col-md-3">
+<h4>Plasma</h4>
+<p>Available</p>
+</div>
+
+<div class="col-md-3">
+<h4>Platelets</h4>
+<p>Emergency Ready</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Donor Response Table -->
+
+<div class="card p-4 mt-4">
+
+<h5>Donor Response List</h5>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Donor</th>
+<th>Blood Group</th>
+<th>Distance</th>
+<th>Status</th>
+<th>ETA</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="donorTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- AI Donor Matching -->
+
+<div class="card p-4 mt-4">
+
+<h5>AI Donor Matching Engine</h5>
+
+<ul>
+
+<li>Nearby donor detection</li>
+<li>Donor compatibility verification</li>
+<li>AI reliability prediction</li>
+<li>Donor ETA prediction</li>
+<li>Emergency donor prioritization</li>
+
+</ul>
+
+</div>
+
+<!-- Communication -->
+
+<div class="card p-4 mt-4">
+
+<h5>Donor Communication System</h5>
+
+<ul>
+
+<li>SMS donor alerts</li>
+<li>Push notification alerts</li>
+<li>WhatsApp notifications</li>
+<li>Email alerts</li>
+<li>Donor chat communication</li>
+
+</ul>
+
+</div>
+
+<!-- Logistics -->
+
+<div class="card p-4 mt-4">
+
+<h5>Transport Coordination</h5>
+
+<ul>
+
+<li>Ambulance pickup scheduling</li>
+<li>Donor transport route optimization</li>
+<li>Traffic-aware routing</li>
+<li>Weather-aware navigation</li>
+<li>Drone pickup integration</li>
+
+</ul>
+
+</div>
+
+<!-- Compliance -->
+
+<div class="card p-4 mt-4">
+
+<h5>Security & Compliance</h5>
+
+<ul>
+
+<li>Donor identity verification</li>
+<li>Medical eligibility validation</li>
+<li>Consent verification system</li>
+<li>HIPAA compliance monitoring</li>
+<li>GDPR privacy protection</li>
+
+</ul>
+
+</div>
+
+<!-- Future AI System -->
+
+<div class="card p-4 mt-4">
+
+<h5>Future AI Infrastructure</h5>
+
+<ul>
+
+<li>AI donor reliability scoring</li>
+<li>Blockchain donor identity ledger</li>
+<li>Digital blood passport integration</li>
+<li>Smart city donor network integration</li>
+<li>Global humanitarian donor coordination</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function loadDonorResponses(){
+
+let donors = [
+
+{ name:"Aman Singh", blood:"A+", distance:"4 km", status:"Accepted", eta:"15 min" },
+{ name:"Sarah Khan", blood:"O-", distance:"7 km", status:"Pending", eta:"25 min" },
+{ name:"Rahul Verma", blood:"B+", distance:"5 km", status:"Rejected", eta:"-" }
+
+];
+
+let table = document.getElementById("donorTable");
+
+donors.forEach(d => {
+
+let row = `
+<tr>
+<td>${d.name}</td>
+<td>${d.blood}</td>
+<td>${d.distance}</td>
+<td>${d.status}</td>
+<td>${d.eta}</td>
+<td>
+<button class="btn btn-sm btn-danger">View</button>
+<button class="btn btn-sm btn-outline-dark">Contact</button>
+</td>
+</tr>
+`;
+
+table.innerHTML += row;
+
+});
+
+document.getElementById("acceptedDonors").innerText = 1;
+document.getElementById("rejectedDonors").innerText = 1;
+document.getElementById("pendingDonors").innerText = 1;
+
+}
+
+loadDonorResponses();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink | Active Requests</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+color:white;
+min-height:100vh;
+padding:20px;
+}
+.sidebar img{
+width:160px;
+background:white;
+padding:6px;
+border-radius:12px;
+margin-bottom:30px;
+}
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+margin:12px 0;
+}
+
+.card{
+border:none;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.metric{
+font-size:28px;
+font-weight:bold;
+}
+
+.chart-box{
+height:250px;
+background:#eee;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+<!-- Sidebar -->
+
+<div class="col-md-2 sidebar">
+<img src="logo.png" alt="LifeLink Logo">
+
+<a href="request-management.html">Dashboard</a>
+<a href="active-requests.html"><b>Active Requests</b></a>
+<a href="request-donorresponse.html">Donor Responses</a>
+<a href="request-analytics.html">Analytics</a>
+<a href="request-compliance.html">Compliance</a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="col-md-10 p-4">
+
+<h2 class="mb-4">Active Blood Requests</h2>
+
+<!-- Metrics Dashboard -->
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric" id="activeRequests">0</div>
+<p>Active Requests</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-danger" id="emergencyRequests">0</div>
+<p>Emergency Requests</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric" id="unitsRequested">0</div>
+<p>Units Requested</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-success">AI Active</div>
+<p>Demand Prediction</p>
+</div>
+</div>
+
+</div>
+
+<!-- Request Trends -->
+
+<div class="card p-4 mt-4">
+
+<h5>Request Trends</h5>
+
+<div class="chart-box">
+Daily / Weekly / Monthly Request Charts
+</div>
+
+</div>
+
+<!-- Blood Demand Analytics -->
+
+<div class="card p-4 mt-4">
+
+<h5>Blood Demand Analytics</h5>
+
+<div class="row">
+
+<div class="col-md-3 text-center">
+<h4>A+</h4>
+<p>High Demand</p>
+</div>
+
+<div class="col-md-3 text-center">
+<h4>O-</h4>
+<p>Rare Blood</p>
+</div>
+
+<div class="col-md-3 text-center">
+<h4>Plasma</h4>
+<p>Moderate Demand</p>
+</div>
+
+<div class="col-md-3 text-center">
+<h4>Platelets</h4>
+<p>Emergency Demand</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Active Requests Table -->
+
+<div class="card p-4 mt-4">
+
+<h5>Active Request List</h5>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Blood Group</th>
+<th>Units</th>
+<th>Department</th>
+<th>Status</th>
+<th>Urgency</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="requestTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- Donor Matching -->
+
+<div class="card p-4 mt-4">
+
+<h5>AI Donor Matching Engine</h5>
+
+<ul>
+
+<li>Nearby donor detection</li>
+<li>Donor compatibility verification</li>
+<li>Donor ETA prediction</li>
+<li>Replacement donor automation</li>
+<li>Donor communication system</li>
+
+</ul>
+
+</div>
+
+<!-- Logistics -->
+
+<div class="card p-4 mt-4">
+
+<h5>Logistics & Inventory Integration</h5>
+
+<ul>
+
+<li>Blood stock availability check</li>
+<li>Inter-hospital blood transfer</li>
+<li>Ambulance dispatch integration</li>
+<li>Drone delivery coordination</li>
+<li>AI logistics optimization</li>
+
+</ul>
+
+</div>
+
+<!-- Compliance -->
+
+<div class="card p-4 mt-4">
+
+<h5>Security & Compliance</h5>
+
+<ul>
+
+<li>Encrypted request records</li>
+<li>HIPAA compliance monitoring</li>
+<li>GDPR privacy protection</li>
+<li>Fraud detection AI</li>
+<li>Security audit logs</li>
+
+</ul>
+
+</div>
+
+<!-- AI Future System -->
+
+<div class="card p-4 mt-4">
+
+<h5>AI & Future Infrastructure</h5>
+
+<ul>
+
+<li>AI shortage prediction</li>
+<li>Blockchain request ledger</li>
+<li>Digital blood passport integration</li>
+<li>Smart city blood network integration</li>
+<li>Global humanitarian blood coordination</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function loadRequests(){
+
+let data = [
+
+{ id:"REQ001", blood:"A+", units:2, dept:"ICU", status:"Pending", urgency:"High" },
+{ id:"REQ002", blood:"O-", units:1, dept:"Emergency", status:"Matching", urgency:"Critical" },
+{ id:"REQ003", blood:"B+", units:3, dept:"Surgery", status:"Reserved", urgency:"Medium" }
+
+];
+
+let table = document.getElementById("requestTable");
+
+data.forEach(req => {
+
+let row = `
+<tr>
+<td>${req.id}</td>
+<td>${req.blood}</td>
+<td>${req.units}</td>
+<td>${req.dept}</td>
+<td>${req.status}</td>
+<td>${req.urgency}</td>
+<td>
+<button class="btn btn-sm btn-danger">View</button>
+<button class="btn btn-sm btn-outline-dark">Match Donor</button>
+</td>
+</tr>
+`;
+
+table.innerHTML += row;
+
+});
+
+document.getElementById("activeRequests").innerText = data.length;
+document.getElementById("emergencyRequests").innerText = 1;
+document.getElementById("unitsRequested").innerText = 6;
+
+}
+
+loadRequests();
+
+</script>
+
+</body>
+</html>

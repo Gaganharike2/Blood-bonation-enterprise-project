@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Donor Appointments Dashboard</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- ChartJS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+height:100vh;
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+color:white;
+padding:20px;
+position:fixed;
+width:250px;
+}
+.sidebar img{
+width:160px;
+background:white;
+padding:6px;
+border-radius:12px;
+margin-bottom:30px;
+}
+
+.sidebar a{
+color:white;
+display:block;
+padding:10px;
+text-decoration:none;
+border-radius:8px;
+margin-bottom:5px;
+}
+
+.sidebar a:hover{
+background:#dc3545;
+}
+
+.content{
+margin-left:260px;
+padding:30px;
+}
+
+.card{
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.badge-ai{
+background:#6f42c1;
+}
+
+.countdown{
+font-size:18px;
+font-weight:600;
+color:#dc3545;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+<img src="Logo.png" class="mb-4">
+
+<a href="donor-dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+<a href="my profile.html"><i class="fa fa-user"></i> My Profile</a>
+<a href="appiontment.html" class="bg-danger"><i class="fa fa-calendar"></i> Appointments</a>
+<a href="analytics.html"><i class="fa fa-chart-line"></i> Analytics</a>
+<a href="rewards.html"><i class="fa fa-gift"></i> Rewards</a>
+<a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+<h3 class="mb-4">🩸 My Appointments</h3>
+
+<!-- ================= OVERVIEW CARDS ================= -->
+<div class="row mb-4">
+
+<div class="col-md-3">
+<div class="card p-3">
+<h6>Next Donation</h6>
+<p class="countdown" id="countdown">Loading...</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3">
+<h6>Total Appointments</h6>
+<h4 id="totalAppointments">0</h4>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3">
+<h6>Completed</h6>
+<h4 id="completedAppointments">0</h4>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3">
+<h6>AI Readiness Score</h6>
+<span class="badge badge-ai">92%</span>
+</div>
+</div>
+
+</div>
+
+<!-- ================= BOOK APPOINTMENT BUTTON ================= -->
+<button class="btn btn-danger mb-4" data-bs-toggle="modal" data-bs-target="#bookingModal">
+<i class="fa fa-plus"></i> Book Appointment
+</button>
+
+<!-- ================= APPOINTMENT TABLE ================= -->
+<div class="card p-4">
+
+<table class="table table-hover">
+<thead>
+<tr>
+<th>Hospital</th>
+<th>Date</th>
+<th>Type</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="appointmentTable">
+</tbody>
+</table>
+
+</div>
+
+<!-- ================= ANALYTICS ================= -->
+<div class="card p-4 mt-4">
+<h5>Appointment Trends</h5>
+<canvas id="appointmentChart"></canvas>
+</div>
+
+</div>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div class="modal fade" id="bookingModal">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5>Book Appointment</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label>Hospital</label>
+<select class="form-select" id="hospitalSelect">
+<option>City Care Hospital</option>
+<option>Red Cross Medical</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label>Donation Type</label>
+<select class="form-select" id="donationType">
+<option>Whole Blood</option>
+<option>Plasma</option>
+<option>Platelet</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label>Date</label>
+<input type="date" class="form-control" id="appointmentDate">
+</div>
+
+<div class="col-md-6">
+<label>Time</label>
+<input type="time" class="form-control" id="appointmentTime">
+</div>
+
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+<button class="btn btn-danger" onclick="bookAppointment()">Confirm Booking</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ================= JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// ================= MOCK DATA =================
+let appointments = [
+{hospital:"City Care", date:"2026-04-10", type:"Whole Blood", status:"Confirmed"},
+{hospital:"Red Cross", date:"2026-05-02", type:"Plasma", status:"Completed"}
+];
+
+// ================= RENDER TABLE (AJAX Simulation) =================
+function renderAppointments(){
+
+let table = document.getElementById("appointmentTable");
+table.innerHTML = "";
+
+appointments.forEach(a=>{
+table.innerHTML += `
+<tr>
+<td>${a.hospital}</td>
+<td>${a.date}</td>
+<td>${a.type}</td>
+<td><span class="badge bg-success">${a.status}</span></td>
+<td>
+<button class="btn btn-sm btn-outline-danger">Cancel</button>
+<button class="btn btn-sm btn-outline-dark">Details</button>
+</td>
+</tr>`;
+});
+
+document.getElementById("totalAppointments").innerText = appointments.length;
+document.getElementById("completedAppointments").innerText =
+appointments.filter(a=>a.status==="Completed").length;
+}
+
+// ================= BOOK FUNCTION (AJAX Simulation) =================
+function bookAppointment(){
+
+let hospital = document.getElementById("hospitalSelect").value;
+let date = document.getElementById("appointmentDate").value;
+let type = document.getElementById("donationType").value;
+
+appointments.push({
+hospital:hospital,
+date:date,
+type:type,
+status:"Confirmed"
+});
+
+renderAppointments();
+alert("Appointment Booked Successfully!");
+
+}
+
+// ================= COUNTDOWN =================
+function startCountdown(){
+let nextDate = new Date("2026-04-10");
+let now = new Date();
+let diff = nextDate - now;
+let days = Math.floor(diff/(1000*60*60*24));
+document.getElementById("countdown").innerText = days+" days remaining";
+}
+
+// ================= CHART =================
+const ctx = document.getElementById('appointmentChart');
+new Chart(ctx, {
+type: 'line',
+data: {
+labels: ['Jan','Feb','Mar','Apr','May'],
+datasets: [{
+label: 'Appointments',
+data: [1,2,3,2,4],
+borderColor: '#dc3545',
+tension: 0.4
+}]
+}
+});
+
+// INIT
+renderAppointments();
+startCountdown();
+
+</script>
+
+</body>
+</html>

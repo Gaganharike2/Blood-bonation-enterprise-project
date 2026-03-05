@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink | Compliance Center</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+color:white;
+min-height:100vh;
+padding:20px;
+}
+.sidebar img{
+width:160px;
+background:white;
+padding:6px;
+border-radius:12px;
+margin-bottom:30px;
+}
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+margin:12px 0;
+}
+
+.sidebar a:hover{
+color:#ff4d6d;
+}
+
+.card{
+border:none;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.metric{
+font-size:26px;
+font-weight:bold;
+}
+
+.section-title{
+font-weight:600;
+margin-bottom:15px;
+}
+
+.chart-box{
+height:250px;
+background:#ececec;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+<!-- Sidebar -->
+
+<div class="col-md-2 sidebar">
+<img src="Logo.png" alt="Lifelink logo"
+
+<a href="active-requests.html">Active Requests</a>
+<a href="request-donorresponse.html">Donor Responses</a>
+<a href="request-analytics.html">Analytics</a>
+<a href="request-compliance.html"><b>Compliance</b></a>
+
+</div>
+
+<!-- Main Dashboard -->
+
+<div class="col-md-10 p-4">
+
+<h2 class="mb-4">Compliance Command Center</h2>
+
+<!-- Overview Metrics -->
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-success" id="complianceScore">0%</div>
+<p>Overall Compliance Score</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-danger" id="violations">0</div>
+<p>Compliance Violations</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-primary">HIPAA</div>
+<p>Healthcare Compliance</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<div class="metric text-warning">GDPR</div>
+<p>Data Privacy</p>
+</div>
+</div>
+
+</div>
+
+<!-- Compliance Analytics -->
+
+<div class="card p-4 mt-4">
+
+<h5 class="section-title">Compliance Risk Analytics</h5>
+
+<div class="chart-box">
+Compliance Risk Heatmap Visualization
+</div>
+
+</div>
+
+<!-- Legal & Regulatory Management -->
+
+<div class="card p-4 mt-4">
+
+<h5 class="section-title">Legal & Regulatory Management</h5>
+
+<ul>
+
+<li>Hospital accreditation compliance monitoring</li>
+<li>Blood bank licensing compliance</li>
+<li>Government healthcare regulatory reporting</li>
+<li>WHO healthcare compliance monitoring</li>
+<li>Medical ethics compliance monitoring</li>
+<li>Legal documentation management</li>
+<li>Consent management system</li>
+<li>Medical liability monitoring</li>
+<li>Regulatory reporting export tools</li>
+
+</ul>
+
+</div>
+
+<!-- Data Privacy & Protection -->
+
+<div class="card p-4 mt-4">
+
+<h5 class="section-title">Data Privacy & Protection</h5>
+
+<ul>
+
+<li>Medical data encryption compliance</li>
+<li>Donor data privacy protection</li>
+<li>Patient data protection compliance</li>
+<li>Staff data privacy monitoring</li>
+<li>Secure data storage verification</li>
+<li>Data retention policy monitoring</li>
+<li>Right to be forgotten (GDPR)</li>
+<li>Consent tracking system</li>
+<li>Privacy breach detection</li>
+
+</ul>
+
+</div>
+
+<!-- Cyber Security Compliance -->
+
+<div class="card p-4 mt-4">
+
+<h5 class="section-title">Security & Cyber Compliance</h5>
+
+<ul>
+
+<li>Access control compliance</li>
+<li>Role-based permission monitoring</li>
+<li>Security audit logs</li>
+<li>Threat detection analytics</li>
+<li>Fraud detection monitoring</li>
+<li>API security compliance</li>
+<li>Network security monitoring</li>
+<li>Cloud security monitoring</li>
+
+</ul>
+
+</div>
+
+<!-- Audit & Reporting -->
+
+<div class="card p-4 mt-4">
+
+<h5 class="section-title">Audit & Reporting System</h5>
+
+<ul>
+
+<li>Internal audit management</li>
+<li>External audit management</li>
+<li>Audit scheduling tools</li>
+<li>Audit documentation archive</li>
+<li>Government reporting export</li>
+<li>WHO reporting export</li>
+<li>National blood grid reporting</li>
+<li>Compliance certificate generation</li>
+
+</ul>
+
+</div>
+
+<!-- AI Governance -->
+
+<div class="card p-4 mt-4">
+
+<h5 class="section-title">AI Governance & Future Compliance</h5>
+
+<ul>
+
+<li>AI ethics compliance monitoring</li>
+<li>AI transparency monitoring</li>
+<li>AI bias detection analytics</li>
+<li>AI predictive compliance analytics</li>
+<li>AI fraud detection monitoring</li>
+<li>AI automated audit system</li>
+
+</ul>
+
+</div>
+
+<!-- Future Infrastructure -->
+
+<div class="card p-4 mt-4">
+
+<h5 class="section-title">Future Compliance Infrastructure</h5>
+
+<ul>
+
+<li>Blockchain compliance ledger</li>
+<li>Digital blood passport compliance</li>
+<li>Decentralized identity verification</li>
+<li>Quantum-safe encryption readiness</li>
+<li>Smart city healthcare compliance</li>
+<li>Global humanitarian healthcare federation</li>
+
+</ul>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function loadCompliance(){
+
+let complianceData = {
+
+score: 92,
+violations: 3
+
+};
+
+document.getElementById("complianceScore").innerText = complianceData.score + "%";
+document.getElementById("violations").innerText = complianceData.violations;
+
+}
+
+loadCompliance();
+
+</script>
+
+</body>
+</html>

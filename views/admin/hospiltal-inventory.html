@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink | Blood Inventory</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+min-height:100vh;
+color:white;
+padding:20px;
+}
+.sidebar img{
+width:160px;
+background:white;
+padding:6px;
+border-radius:12px;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+margin:12px 0;
+}
+
+.card{
+border:none;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.stock-low{
+color:red;
+font-weight:bold;
+}
+
+.stock-good{
+color:green;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+<!-- Sidebar -->
+
+<div class="col-md-2 sidebar">
+
+<img src="Logo.png" class="mb-4">
+
+<a href="hospital-dashboard.html">Dashboard</a>
+<a href="hospital-profile.html">Hospital Profile</a>
+<a href="hospital-bloodrequest.html">Blood Requests</a>
+<a href="hospital-inventory.html"><b>Inventory</b></a>
+<a href="hospital-staff.html">Staff</a>
+<a href="hospital-analytics.html">Analytics</a>
+<a href="hospital-security.html">Security</a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="col-md-10 p-4">
+
+<h2 class="mb-4">Blood Inventory System</h2>
+
+<!-- Inventory Stats -->
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<h3 id="totalUnits">0</h3>
+<p>Total Blood Units</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<h3 id="lowStock">0</h3>
+<p>Low Stock Alerts</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<h3 id="expiredUnits">0</h3>
+<p>Expired Units</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<h3>AI Active</h3>
+<p>Shortage Prediction</p>
+</div>
+</div>
+
+</div>
+
+<!-- Add Stock -->
+
+<div class="card p-4 mb-4">
+
+<h5>Add Blood Units</h5>
+
+<div class="row g-3">
+
+<div class="col-md-3">
+<select class="form-select" id="bloodGroup">
+<option>A+</option>
+<option>B+</option>
+<option>O+</option>
+<option>AB+</option>
+<option>A-</option>
+<option>B-</option>
+<option>O-</option>
+<option>AB-</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<select class="form-select" id="component">
+<option>Whole Blood</option>
+<option>Plasma</option>
+<option>Platelets</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<input type="number" id="units" class="form-control" placeholder="Units">
+</div>
+
+<div class="col-md-3">
+<button class="btn btn-danger w-100" onclick="addStock()">Add Stock</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- Inventory Table -->
+
+<div class="card p-4">
+
+<h5>Blood Stock Inventory</h5>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Blood Group</th>
+<th>Component</th>
+<th>Units</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody id="inventoryTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- Alerts -->
+
+<div class="card p-4 mt-4">
+
+<h5>Inventory Alerts</h5>
+
+<ul>
+
+<li>Low Stock Detection</li>
+<li>Expiry Tracking</li>
+<li>Rare Blood Alerts</li>
+<li>Emergency Redistribution</li>
+<li>AI Shortage Forecast</li>
+
+</ul>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+let id = 1;
+
+let totalUnits = 0;
+
+function addStock(){
+
+let blood = document.getElementById("bloodGroup").value;
+let component = document.getElementById("component").value;
+let units = document.getElementById("units").value;
+
+totalUnits += parseInt(units);
+
+document.getElementById("totalUnits").innerText = totalUnits;
+
+let status = units < 5 ? "Low Stock" : "Healthy";
+
+let className = units < 5 ? "stock-low" : "stock-good";
+
+let row = `
+<tr>
+<td>#${id++}</td>
+<td>${blood}</td>
+<td>${component}</td>
+<td>${units}</td>
+<td class="${className}">${status}</td>
+</tr>
+`;
+
+document.getElementById("inventoryTable").innerHTML += row;
+
+alert("Stock added successfully");
+
+}
+
+</script>
+
+</body>
+</html>

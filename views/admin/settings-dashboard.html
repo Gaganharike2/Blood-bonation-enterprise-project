@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>LifeLink - System Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+display:flex;
+background:#f4f6fb;
+}
+
+.sidebar{
+width:260px;
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+min-height:100vh;
+padding:20px;
+color:white;
+position:fixed;
+}
+
+.sidebar img{
+width:150px;
+background:white;
+padding:6px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:12px;
+margin-bottom:8px;
+border-radius:8px;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+.main{
+margin-left:260px;
+padding:30px;
+width:100%;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+margin-bottom:10px;
+color:#ff416c;
+}
+
+.card p{
+font-size:14px;
+color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<img src="Logo.png">
+
+<a href="admin.html"><i class="fa fa-chart-line"></i> Dashboard</a>
+<a href="request-management.html"><i class="fa fa-tint"></i> Requests</a>
+<a href="hospital-dashboard.html"><i class="fa fa-hospital"></i> Hospitals</a>
+<a href="donor-dashboard.html"><i class="fa fa-users"></i> Donors</a>
+<a href="settings-dashboard.html"><i class="fa fa-cog"></i> Settings</a>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+<h1>System Configuration Engine</h1>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>General Settings</h3>
+<p>Branding, system preferences, regional settings, maintenance mode, API configuration.</p>
+</div>
+
+<div class="card">
+<h3>Role & Permissions</h3>
+<p>Access control matrix, role hierarchy, admin authority management.</p>
+</div>
+
+<div class="card">
+<h3>Security & Compliance</h3>
+<p>Encryption, audit logs, HIPAA/GDPR compliance, login security.</p>
+</div>
+
+<div class="card">
+<h3>Notification Engine</h3>
+<p>Email, SMS, WhatsApp, push notifications, broadcast management.</p>
+</div>
+
+<div class="card">
+<h3>AI & Automation</h3>
+<p>Smart donor matching, predictive analytics, escalation logic.</p>
+</div>
+
+<div class="card">
+<h3>Analytics & Data Governance</h3>
+<p>Reports, heatmaps, export tools, data retention policy.</p>
+</div>
+
+<div class="card">
+<h3>Multi-Hospital Network</h3>
+<p>Regional integration, cross-hospital transfer, national reporting.</p>
+</div>
+
+<div class="card">
+<h3>Emergency & Disaster Mode</h3>
+<p>Disaster protocol, government alerts, emergency broadcast.</p>
+</div>
+
+<div class="card">
+<h3>Infrastructure & API</h3>
+<p>Microservices, API control, rate limits, cloud storage, backups.</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

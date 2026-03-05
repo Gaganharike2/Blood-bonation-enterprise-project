@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Rewards Dashboard</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- ChartJS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+height:100vh;
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+color:white;
+padding:20px;
+position:fixed;
+width:250px;
+}
+
+.sidebar img{
+width:160px;
+background:white;
+padding:6px;
+border-radius:12px;
+margin-bottom:30px;
+}
+
+.sidebar a{
+color:white;
+display:block;
+padding:10px;
+text-decoration:none;
+border-radius:8px;
+margin-bottom:5px;
+}
+
+.sidebar a:hover{
+background:#dc3545;
+}
+
+.content{
+margin-left:260px;
+padding:30px;
+}
+
+.card{
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.badge-tier{
+font-size:14px;
+}
+
+.wallet{
+background:linear-gradient(135deg,#dc3545,#ff6b6b);
+color:white;
+border-radius:15px;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+<img src="Logo.png" class="mb-4">
+<a href="donor-dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+<a href="my profile.html"><i class="fa fa-user"></i> My Profile</a>
+<a href="appiontment.html"><i class="fa fa-calendar"></i> Appointments</a>
+<a href="analytics.html"><i class="fa fa-chart-line"></i> Analytics</a>
+<a href="#" class="bg-danger"><i class="fa fa-gift"></i> Rewards</a>
+<a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+<h3 class="mb-4">🎁 Rewards & Incentives Engine</h3>
+
+<!-- ================= WALLET OVERVIEW ================= -->
+<div class="row g-4 mb-4">
+
+<div class="col-md-4">
+<div class="wallet">
+<h6>Total Points</h6>
+<h2 id="totalPoints">0</h2>
+<p>Available Balance</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3">
+<h6>Tier Level</h6>
+<span class="badge bg-warning badge-tier">Gold Tier</span>
+<div class="progress mt-3">
+<div class="progress-bar bg-danger" style="width:70%">70%</div>
+</div>
+<small>Next Tier: Platinum</small>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3">
+<h6>AI Reward Score</h6>
+<span class="badge bg-success">94%</span>
+<p class="mt-2">Retention Bonus Active</p>
+</div>
+</div>
+
+</div>
+
+<!-- ================= BADGES GRID ================= -->
+<div class="card p-4 mb-4">
+<h5>🏅 Achievements & Badges</h5>
+<div class="row text-center">
+
+<div class="col-md-2 mb-3">
+<i class="fa fa-medal fa-2x text-warning"></i>
+<p>Gold Donor</p>
+</div>
+
+<div class="col-md-2 mb-3">
+<i class="fa fa-star fa-2x text-danger"></i>
+<p>Top 1%</p>
+</div>
+
+<div class="col-md-2 mb-3">
+<i class="fa fa-heart fa-2x text-success"></i>
+<p>Rare Hero</p>
+</div>
+
+<div class="col-md-2 mb-3">
+<i class="fa fa-globe fa-2x text-primary"></i>
+<p>Global Humanitarian</p>
+</div>
+
+</div>
+</div>
+
+<!-- ================= REWARD STORE ================= -->
+<div class="card p-4 mb-4">
+<h5>🛍 Reward Store</h5>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<div class="card p-3">
+<h6>Health Checkup Voucher</h6>
+<p>Cost: 500 Points</p>
+<button class="btn btn-danger btn-sm" onclick="redeemReward(500)">Redeem</button>
+</div>
+</div>
+
+<div class="col-md-4 mb-3">
+<div class="card p-3">
+<h6>Premium Profile Highlight</h6>
+<p>Cost: 300 Points</p>
+<button class="btn btn-danger btn-sm" onclick="redeemReward(300)">Redeem</button>
+</div>
+</div>
+
+<div class="col-md-4 mb-3">
+<div class="card p-3">
+<h6>Donation Fast-Track Pass</h6>
+<p>Cost: 800 Points</p>
+<button class="btn btn-danger btn-sm" onclick="redeemReward(800)">Redeem</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ================= REWARD ANALYTICS ================= -->
+<div class="card p-4 mb-4">
+<h5>📊 Reward Performance Analytics</h5>
+<canvas id="rewardChart"></canvas>
+</div>
+
+<!-- ================= SECURITY PANEL ================= -->
+<div class="card p-4">
+<h5>🔐 Reward Security & Governance</h5>
+<ul>
+<li>Blockchain Logging: Enabled</li>
+<li>Encrypted Reward Ledger: Active</li>
+<li>Fraud Detection AI: Monitoring</li>
+<li>GDPR & HIPAA Compliance: Verified</li>
+</ul>
+</div>
+
+</div>
+
+<!-- ================= JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// ===== AJAX Simulation =====
+function loadWallet(){
+
+// Simulated API Response
+let walletData = {
+points: 1200
+};
+
+document.getElementById("totalPoints").innerText = walletData.points;
+
+}
+
+loadWallet();
+
+// ===== Reward Redemption =====
+function redeemReward(cost){
+
+let current = parseInt(document.getElementById("totalPoints").innerText);
+
+if(current >= cost){
+document.getElementById("totalPoints").innerText = current - cost;
+alert("Reward Redeemed Successfully!");
+}else{
+alert("Not Enough Points!");
+}
+
+}
+
+// ===== Reward Chart =====
+const ctx = document.getElementById('rewardChart');
+new Chart(ctx, {
+type: 'line',
+data: {
+labels: ['Jan','Feb','Mar','Apr','May'],
+datasets: [{
+label: 'Points Earned',
+data: [200,300,250,400,350],
+borderColor: '#dc3545',
+tension: 0.4
+}]
+}
+});
+
+</script>
+
+</body>
+</html>

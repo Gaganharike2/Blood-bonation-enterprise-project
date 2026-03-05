@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Analytics Dashboard</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- ChartJS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+height:100vh;
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+color:white;
+padding:20px;
+position:fixed;
+width:250px;
+}
+.sidebar img{
+width:160px;
+background:white;
+padding:6px;
+border-radius:12px;
+margin-bottom:30px;
+}
+.sidebar a{
+color:white;
+display:block;
+padding:10px;
+text-decoration:none;
+border-radius:8px;
+margin-bottom:5px;
+}
+
+.sidebar a:hover{
+background:#dc3545;
+}
+
+.content{
+margin-left:260px;
+padding:30px;
+}
+
+.card{
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.badge-ai{
+background:#6f42c1;
+}
+
+.map-box{
+height:350px;
+background:#e9ecef;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+<h4 class="mb-4">LifeLink</h4>
+<a href="donor-dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+<a href="my profile.html"><i class="fa fa-user"></i> My Profile</a>
+<a href="appiontment.html"><i class="fa fa-calendar"></i> Appointments</a>
+<a href="analytics.html" class="bg-danger"><i class="fa fa-chart-line"></i> Analytics</a>
+<a href="rewards.html"><i class="fa fa-gift"></i> Rewards</a>
+<a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+<h3 class="mb-4">📊 Donation Intelligence Center</h3>
+
+<!-- ================= OVERVIEW CARDS ================= -->
+<div class="row g-4 mb-4">
+
+<div class="col-md-3">
+<div class="card p-3">
+<h6>Total Donations</h6>
+<h3 id="totalDonations">0</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3">
+<h6>Lives Saved</h6>
+<h3 id="livesSaved">0</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3">
+<h6>AI Trust Score</h6>
+<span class="badge badge-ai">94%</span>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3">
+<h6>Reliability Index</h6>
+<h4>92%</h4>
+</div>
+</div>
+
+</div>
+
+<!-- ================= PERFORMANCE CHARTS ================= -->
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="card p-4">
+<h5>Monthly Donation Trend</h5>
+<canvas id="donationChart"></canvas>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card p-4">
+<h5>Blood Component Distribution</h5>
+<canvas id="componentChart"></canvas>
+</div>
+</div>
+
+</div>
+
+<!-- ================= HEATMAP & GEO SECTION ================= -->
+<div class="card p-4 mt-4">
+<h5>Geo Intelligence & Contribution Map</h5>
+<div class="map-box">
+Google Maps / Heatmap Integration Ready
+</div>
+</div>
+
+<!-- ================= AI INTELLIGENCE PANEL ================= -->
+<div class="row g-4 mt-4">
+
+<div class="col-md-4">
+<div class="card p-3">
+<h6>AI Dropout Risk</h6>
+<span class="badge bg-warning text-dark">Low Risk</span>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3">
+<h6>Next Donation Prediction</h6>
+<p>April 15, 2026</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3">
+<h6>Impact Forecast</h6>
+<p>+12 Lives Next Quarter</p>
+</div>
+</div>
+
+</div>
+
+<!-- ================= EXPORT SECTION ================= -->
+<div class="card p-4 mt-4">
+<h5>Reporting & Export</h5>
+<button class="btn btn-outline-danger me-2" onclick="exportPDF()">Download PDF</button>
+<button class="btn btn-outline-dark me-2" onclick="exportCSV()">Download CSV</button>
+<button class="btn btn-danger" onclick="generateReport()">Generate Government Report</button>
+</div>
+
+<!-- ================= SECURITY PANEL ================= -->
+<div class="card p-4 mt-4">
+<h5>Security & Compliance Analytics</h5>
+<ul>
+<li>GDPR Compliance: Active</li>
+<li>HIPAA Compliance: Verified</li>
+<li>Blockchain Logging: Enabled</li>
+<li>Security Health Score: 98%</li>
+</ul>
+</div>
+
+</div>
+
+<!-- ================= JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// ===== AJAX Simulation =====
+function loadAnalytics(){
+
+// Simulated API response
+let data = {
+donations: 48,
+lives: 144
+};
+
+document.getElementById("totalDonations").innerText = data.donations;
+document.getElementById("livesSaved").innerText = data.lives;
+}
+
+loadAnalytics();
+
+// ===== Charts =====
+const ctx1 = document.getElementById('donationChart');
+new Chart(ctx1, {
+type: 'line',
+data: {
+labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+datasets: [{
+label: 'Donations',
+data: [2,4,6,5,7,8],
+borderColor: '#dc3545',
+tension: 0.4
+}]
+}
+});
+
+const ctx2 = document.getElementById('componentChart');
+new Chart(ctx2, {
+type: 'doughnut',
+data: {
+labels: ['Whole Blood','Plasma','Platelet'],
+datasets: [{
+data: [20,15,13],
+backgroundColor:['#dc3545','#6f42c1','#198754']
+}]
+}
+});
+
+// ===== Export Simulation =====
+function exportPDF(){
+alert("PDF Report Generated (Backend Integration Required)");
+}
+
+function exportCSV(){
+alert("CSV Export Ready (Backend Integration Required)");
+}
+
+function generateReport(){
+alert("Government Report Generated Successfully!");
+}
+
+</script>
+
+</body>
+</html>

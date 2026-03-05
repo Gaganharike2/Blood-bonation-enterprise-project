@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Settings</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+height:100vh;
+background:linear-gradient(180deg,#ff416c,#ff4b2b);
+color:white;
+padding:20px;
+position:fixed;
+width:240px;
+}
+.sidebar img{
+width:160px;
+background:white;
+padding:6px;
+border-radius:12px;
+margin-bottom:30px;
+}
+.sidebar a{
+color:white;
+display:block;
+padding:12px;
+text-decoration:none;
+border-radius:8px;
+margin-bottom:5px;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+.content{
+margin-left:260px;
+padding:30px;
+}
+
+.card{
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+<img src="Logo.png" class="mb-4">
+<a href="donor-dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+<a href="my profile.html"><i class="fa fa-user"></i> My Profile</a>
+<a href="appiontment.html"><i class="fa fa-calendar"></i> Appointments</a>
+<a href="analytics.html"><i class="fa fa-chart-line"></i> Analytics</a>
+<a href="rewards.html"><i class="fa fa-gift"></i> Rewards</a>
+<a href="settings.html" class="bg-dark"><i class="fa fa-cog"></i> Settings</a>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="content">
+
+<h3 class="mb-4">⚙️ Account Settings Control Center</h3>
+
+<!-- NAV TABS -->
+<ul class="nav nav-tabs mb-4" id="settingsTabs">
+<li class="nav-item">
+<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#account">Account</button>
+</li>
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="tab" data-bs-target="#security">Security</button>
+</li>
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="tab" data-bs-target="#notifications">Notifications</button>
+</li>
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="tab" data-bs-target="#privacy">Privacy</button>
+</li>
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="tab" data-bs-target="#personalization">Personalization</button>
+</li>
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="tab" data-bs-target="#ai">AI Controls</button>
+</li>
+</ul>
+
+<div class="tab-content">
+
+<!-- ================= ACCOUNT TAB ================= -->
+<div class="tab-pane fade show active" id="account">
+
+<div class="card p-4 mb-4">
+<h5>Basic Account Settings</h5>
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label>Full Name</label>
+<input type="text" class="form-control" id="fullName">
+</div>
+
+<div class="col-md-6">
+<label>Email</label>
+<input type="email" class="form-control" id="email">
+</div>
+
+<div class="col-md-6">
+<label>Phone</label>
+<input type="text" class="form-control" id="phone">
+</div>
+
+<div class="col-md-6">
+<label>Change Password</label>
+<input type="password" class="form-control">
+</div>
+
+<div class="col-md-12">
+<button class="btn btn-danger" onclick="saveAccount()">Save Changes</button>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- ================= SECURITY TAB ================= -->
+<div class="tab-pane fade" id="security">
+
+<div class="card p-4 mb-4">
+<h5>Security & Authentication</h5>
+
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" id="twoFA">
+<label class="form-check-label">Enable Two-Factor Authentication</label>
+</div>
+
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Login Alerts</label>
+</div>
+
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Zero-Trust Authentication</label>
+</div>
+
+<button class="btn btn-danger" onclick="saveSecurity()">Update Security</button>
+
+</div>
+
+</div>
+
+<!-- ================= NOTIFICATION TAB ================= -->
+<div class="tab-pane fade" id="notifications">
+
+<div class="card p-4 mb-4">
+<h5>Notification Preferences</h5>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Email Notifications</label>
+</div>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">SMS Notifications</label>
+</div>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Push Notifications</label>
+</div>
+
+<button class="btn btn-danger mt-3" onclick="saveNotifications()">Save Preferences</button>
+
+</div>
+
+</div>
+
+<!-- ================= PRIVACY TAB ================= -->
+<div class="tab-pane fade" id="privacy">
+
+<div class="card p-4 mb-4">
+<h5>Privacy & Data Governance</h5>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Public Profile Visible</label>
+</div>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Allow Data Sharing</label>
+</div>
+
+<button class="btn btn-danger mt-3">Request Data Download</button>
+<button class="btn btn-outline-danger mt-3">Request Account Deletion</button>
+
+</div>
+
+</div>
+
+<!-- ================= PERSONALIZATION TAB ================= -->
+<div class="tab-pane fade" id="personalization">
+
+<div class="card p-4 mb-4">
+<h5>UI & Experience Personalization</h5>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox" id="darkModeToggle">
+<label class="form-check-label">Dark Mode</label>
+</div>
+
+<select class="form-select mt-3">
+<option>English</option>
+<option>Hindi</option>
+<option>Punjabi</option>
+</select>
+
+<button class="btn btn-danger mt-3">Apply Changes</button>
+
+</div>
+
+</div>
+
+<!-- ================= AI CONTROL TAB ================= -->
+<div class="tab-pane fade" id="ai">
+
+<div class="card p-4 mb-4">
+<h5>AI & Future Innovation Controls</h5>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">AI Scheduling Engine</label>
+</div>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">AI Reward Optimization</label>
+</div>
+
+<div class="form-check form-switch">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Blockchain Logging</label>
+</div>
+
+<button class="btn btn-danger mt-3">Save AI Preferences</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// ===== AJAX Simulation =====
+
+function saveAccount(){
+alert("Account settings saved successfully!");
+}
+
+function saveSecurity(){
+alert("Security settings updated!");
+}
+
+function saveNotifications(){
+alert("Notification preferences saved!");
+}
+
+</script>
+
+</body>
+</html>
